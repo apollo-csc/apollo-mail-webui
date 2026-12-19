@@ -59,7 +59,7 @@ export default function OAuthCallback() {
           .getState()
           .setTokens(
             tokenResponse.access_token,
-            tokenResponse.refresh_token,
+            tokenResponse.refresh_token ?? null,
             tokenResponse.expires_in,
             tokenEndpoint,
             endSessionEndpoint,

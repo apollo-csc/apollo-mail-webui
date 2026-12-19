@@ -25,6 +25,27 @@ const APOLLOAUTH_ISSUER =
 const APOLLOAUTH_CLIENT_ID =
   (import.meta.env.VITE_APOLLOAUTH_CLIENT_ID as string) || 'apollo-mail-console';
 
+// "Minha conta" (APOLLO-672): autoatendimento da conta comum (criar/apagar a própria
+// senha de app). Client PÚBLICO próprio no ApolloAuth (apollo-auth#34, application
+// mail-conta): mesmo issuer GLOBAL e mesma URL de retorno do console, mas a policy
+// apollo-mail-conta-acesso RECUSA authorize sem PKCE S256 (sem challenge ou com plain)
+// e o provider só tem authorization_code, sem offline_access e sem refresh token.
+const APOLLOAUTH_CONTA_ISSUER =
+  (import.meta.env.VITE_APOLLOAUTH_CONTA_ISSUER as string) ||
+  'https://app.apolloauth.com.br/application/o/mail-conta/';
+const APOLLOAUTH_CONTA_CLIENT_ID =
+  (import.meta.env.VITE_APOLLOAUTH_CONTA_CLIENT_ID as string) || 'apollo-mail-conta';
+// Escopo mínimo do provider mail-conta (openid, email e o mapping de scope "profile").
+// Sem offline_access: o client não tem refresh; quando o token vence, volta ao login.
+const APOLLOAUTH_CONTA_SCOPE = 'openid email profile';
+
+export function getMinhaContaClientId(): string {
+  return APOLLOAUTH_CONTA_CLIENT_ID;
+}
+
+/** O navegador não consegue gerar PKCE S256: o login "Minha conta" não pode seguir. */
+export class PkceS256IndisponivelError extends Error {}
+
 const SESSION_PREFIX = 'stalwart-oauth-';
 
 interface DiscoveryResponse {
@@ -96,7 +117,8 @@ function base64UrlEncode(bytes: Uint8Array): string {
 
 interface TokenResponse {
   access_token: string;
-  refresh_token: string;
+  // ausente no "Minha conta" (client sem refresh_token em grant_types)
+  refresh_token?: string;
   expires_in: number;
   token_type: string;
 }
@@ -110,6 +132,13 @@ export async function exchangeCode(
   // client do Stalwart e o IdP rejeitaria (invalid_client).
   clientId: string = CLIENT_ID,
 ): Promise<TokenResponse> {
+  // "Minha conta" é client público sem segredo: o code só vale com o code_verifier.
+  // Sem ele nem chega a chamar o IdP (que recusaria com 400 de qualquer jeito).
+  if (clientId === APOLLOAUTH_CONTA_CLIENT_ID && !codeVerifier) {
+    throw new Error(
+      i18n.t('login.pkceVerifierMissing', 'Login recusado: faltou o código PKCE. Tente entrar de novo.'),
+    );
+  }
   const body = new URLSearchParams({
     grant_type: 'authorization_code',
     code,
@@ -223,14 +252,52 @@ export async function authenticateWithPassword(username: string, password: strin
   return { tokens, tokenEndpoint, endSessionEndpoint };
 }
 
+interface IdpLoginConfig {
+  issuer: string;
+  clientId: string;
+  scope: string;
+  /** true = recusa seguir sem PKCE S256 (nunca manda plain nem authorize sem challenge). */
+  exigeS256: boolean;
+}
+
+const APOLLOAUTH_ADMIN: IdpLoginConfig = {
+  issuer: APOLLOAUTH_ISSUER,
+  clientId: APOLLOAUTH_CLIENT_ID,
+  // openid+email são os scopes que o Stalwart exige (requireScopes); offline_access
+  // traz o refresh token. profile carrega o preferred_username, de onde ele deriva a conta.
+  scope: 'openid email profile offline_access',
+  exigeS256: false,
+};
+
+const APOLLOAUTH_CONTA: IdpLoginConfig = {
+  issuer: APOLLOAUTH_CONTA_ISSUER,
+  clientId: APOLLOAUTH_CONTA_CLIENT_ID,
+  scope: APOLLOAUTH_CONTA_SCOPE,
+  exigeS256: true,
+};
+
 /**
- * SSO via ApolloAuth: authorization code + PKCE contra o IdP (Authentik).
+ * Prepara o login no ApolloAuth (authorization code + PKCE): lê o discovery do IdP,
+ * guarda verifier/state/client no sessionStorage e devolve a URL do authorize.
  * Diferente do fluxo nativo, aqui o token vem do IdP e é o STALWART que o valida
  * (Directory OIDC com o mesmo issuer) — por isso o client_id vai pro sessionStorage:
  * a troca do code no callback precisa usar o client do IdP, não o do Stalwart.
  */
-export async function startApolloAuthFlow(returnUrl?: string | null): Promise<void> {
-  const wellKnown = `${APOLLOAUTH_ISSUER.replace(/\/+$/, '')}/.well-known/openid-configuration`;
+async function prepararLoginIdp(cfg: IdpLoginConfig, returnUrl?: string | null): Promise<string> {
+  // PKCE primeiro: sem S256 o "Minha conta" para aqui, sem falar com o IdP nem
+  // deixar nada no sessionStorage.
+  const codeVerifier = generateCodeVerifier();
+  const { challenge: codeChallenge, method: codeChallengeMethod } = await generateCodeChallenge(codeVerifier);
+  if (cfg.exigeS256 && codeChallengeMethod !== 'S256') {
+    throw new PkceS256IndisponivelError(
+      i18n.t(
+        'login.pkceS256Unavailable',
+        'Este navegador não consegue fazer o login seguro (PKCE S256). Abra o console por https num navegador atualizado.',
+      ),
+    );
+  }
+
+  const wellKnown = `${cfg.issuer.replace(/\/+$/, '')}/.well-known/openid-configuration`;
   const response = await fetch(wellKnown);
   if (!response.ok) {
     throw new Error(
@@ -241,8 +308,6 @@ export async function startApolloAuthFlow(returnUrl?: string | null): Promise<vo
   }
   const discovery = (await response.json()) as DiscoveryResponse;
 
-  const codeVerifier = generateCodeVerifier();
-  const { challenge: codeChallenge, method: codeChallengeMethod } = await generateCodeChallenge(codeVerifier);
   const state = generateState();
   const redirectUri = getRedirectUri();
 
@@ -259,26 +324,44 @@ export async function startApolloAuthFlow(returnUrl?: string | null): Promise<vo
   sessionStorage.setItem(`${SESSION_PREFIX}token_endpoint`, discovery.token_endpoint);
   sessionStorage.setItem(`${SESSION_PREFIX}state`, state);
   sessionStorage.setItem(`${SESSION_PREFIX}return_url`, isAuthPath ? '' : candidate);
-  sessionStorage.setItem(`${SESSION_PREFIX}client_id`, APOLLOAUTH_CLIENT_ID);
+  sessionStorage.setItem(`${SESSION_PREFIX}client_id`, cfg.clientId);
   if (discovery.end_session_endpoint) {
     sessionStorage.setItem(`${SESSION_PREFIX}end_session_endpoint`, discovery.end_session_endpoint);
   } else {
     sessionStorage.removeItem(`${SESSION_PREFIX}end_session_endpoint`);
   }
 
-  // openid+email são os scopes que o Stalwart exige (requireScopes); offline_access
-  // traz o refresh token. profile carrega o preferred_username, de onde ele deriva a conta.
   const params = new URLSearchParams({
     response_type: 'code',
-    client_id: APOLLOAUTH_CLIENT_ID,
+    client_id: cfg.clientId,
     redirect_uri: redirectUri,
     code_challenge: codeChallenge,
     code_challenge_method: codeChallengeMethod,
     state,
-    scope: 'openid email profile offline_access',
+    scope: cfg.scope,
   });
 
-  window.location.href = `${discovery.authorization_endpoint}?${params.toString()}`;
+  return `${discovery.authorization_endpoint}?${params.toString()}`;
+}
+
+/** URL do authorize do botão "Continuar com ApolloAuth" (admin, client apollo-mail-console). */
+export function montarLoginApolloAuth(returnUrl?: string | null): Promise<string> {
+  return prepararLoginIdp(APOLLOAUTH_ADMIN, returnUrl);
+}
+
+/** URL do authorize do botão "Minha conta" (conta comum, client apollo-mail-conta, PKCE S256 obrigatório). */
+export function montarLoginMinhaConta(returnUrl?: string | null): Promise<string> {
+  return prepararLoginIdp(APOLLOAUTH_CONTA, returnUrl);
+}
+
+/** SSO de admin via ApolloAuth (apollo-mail-console). Navega para o IdP. */
+export async function startApolloAuthFlow(returnUrl?: string | null): Promise<void> {
+  window.location.href = await montarLoginApolloAuth(returnUrl);
+}
+
+/** Autoatendimento "Minha conta" via ApolloAuth (apollo-mail-conta). Navega para o IdP. */
+export async function startMinhaContaFlow(returnUrl?: string | null): Promise<void> {
+  window.location.href = await montarLoginMinhaConta(returnUrl);
 }
 
 // Os endpoints do discover vêm relativos (ex.: "/login", "/auth/token") — pertencem ao servidor da API.
