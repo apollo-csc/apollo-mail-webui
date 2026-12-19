@@ -30,7 +30,8 @@ interface AuthState {
 
   setTokens: (
     access: string,
-    refresh: string,
+    // null = client sem refresh ("Minha conta"): quando o token vence, volta ao login
+    refresh: string | null,
     expiresIn: number,
     tokenEndpoint: string,
     endSessionEndpoint?: string | null,
@@ -68,7 +69,7 @@ export const useAuthStore = create<AuthState>()(
       setTokens: (access, refresh, expiresIn, tokenEndpoint, endSessionEndpoint, oauthClientId) => {
         set({
           accessToken: access,
-          refreshToken: refresh,
+          refreshToken: refresh || null,
           tokenExpiresAt: Date.now() + expiresIn * 1000,
           tokenEndpoint,
           endSessionEndpoint: endSessionEndpoint ?? null,

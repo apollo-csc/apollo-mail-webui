@@ -14,6 +14,7 @@ import {
   authenticateWithPassword,
   startAuthFlow,
   startApolloAuthFlow,
+  startMinhaContaFlow,
   MfaRequiredError,
 } from '@/services/auth/oauth';
 
@@ -34,6 +35,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [ssoLoading, setSsoLoading] = useState(false);
+  const [contaLoading, setContaLoading] = useState(false);
 
   function safeDestination(): string {
     const basePath = getBasePath();
@@ -48,7 +50,7 @@ export default function LoginPage() {
   }
 
   async function handleApolloAuth() {
-    if (loading || ssoLoading) return;
+    if (loading || ssoLoading || contaLoading) return;
     setError(null);
     setSsoLoading(true);
     try {
@@ -56,6 +58,21 @@ export default function LoginPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Não foi possível iniciar o login com ApolloAuth.');
       setSsoLoading(false);
+    }
+  }
+
+  // "Minha conta" (APOLLO-672): conta comum entra pelo client apollo-mail-conta do
+  // ApolloAuth (PKCE S256 obrigatório, sem refresh) para criar/apagar a própria senha
+  // de app. O que ela vê lá dentro é decidido pelo papel no Stalwart (User).
+  async function handleMinhaConta() {
+    if (loading || ssoLoading || contaLoading) return;
+    setError(null);
+    setContaLoading(true);
+    try {
+      await startMinhaContaFlow(originalPath); // navega para o IdP; não retorna em caso de sucesso
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Não foi possível iniciar o login de Minha conta.');
+      setContaLoading(false);
     }
   }
 
@@ -71,7 +88,7 @@ export default function LoginPage() {
       const { tokens, tokenEndpoint, endSessionEndpoint } = await authenticateWithPassword(user, password);
       useAuthStore
         .getState()
-        .setTokens(tokens.access_token, tokens.refresh_token, tokens.expires_in, tokenEndpoint, endSessionEndpoint);
+        .setTokens(tokens.access_token, tokens.refresh_token ?? null, tokens.expires_in, tokenEndpoint, endSessionEndpoint);
       navigate(safeDestination(), { replace: true });
     } catch (err) {
       if (err instanceof MfaRequiredError) {
@@ -151,7 +168,7 @@ export default function LoginPage() {
             className="alogin-btn-sso"
             type="button"
             onClick={handleApolloAuth}
-            disabled={loading || ssoLoading}
+            disabled={loading || ssoLoading || contaLoading}
           >
             {ssoLoading ? (
               <Loader2 className="alogin-spin" aria-label="Redirecionando" />
@@ -161,6 +178,17 @@ export default function LoginPage() {
                 Continuar com ApolloAuth
               </>
             )}
+          </button>
+
+          {/* Autoatendimento da conta comum (senha de app): client apollo-mail-conta,
+              PKCE S256 obrigatório. O botão acima continua só para admin. */}
+          <button
+            className="alogin-btn-sso alogin-btn-conta"
+            type="button"
+            onClick={handleMinhaConta}
+            disabled={loading || ssoLoading || contaLoading}
+          >
+            {contaLoading ? <Loader2 className="alogin-spin" aria-label="Redirecionando" /> : 'Minha conta'}
           </button>
 
           <p className="alogin-legal">

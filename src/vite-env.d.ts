@@ -13,6 +13,9 @@ interface ImportMetaEnv {
   readonly VITE_OAUTH_SCOPES: string;
   readonly VITE_DEBUG_JMAP?: string;
   readonly VITE_DEBUG_FORMS?: string;
+  // "Minha conta" (APOLLO-672): opcionais; o padrão no código é o client apollo-mail-conta.
+  readonly VITE_APOLLOAUTH_CONTA_ISSUER?: string;
+  readonly VITE_APOLLOAUTH_CONTA_CLIENT_ID?: string;
 }
 
 interface ImportMeta {
