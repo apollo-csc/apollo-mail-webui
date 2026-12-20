@@ -928,9 +928,9 @@ function BooleanField({ value, onChange, readOnly }: BooleanFieldProps) {
   const { t } = useTranslation();
   if (readOnly) {
     return value === true ? (
-      <Check className="h-4 w-4 text-green-600" aria-label={t('common.yes', 'Yes')} />
+      <Check className="h-4 w-4 text-success" aria-label={t('common.yes', 'Yes')} />
     ) : (
-      <X className="h-4 w-4 text-red-500" aria-label={t('common.no', 'No')} />
+      <X className="h-4 w-4 text-destructive" aria-label={t('common.no', 'No')} />
     );
   }
   return <Switch checked={value === true} onCheckedChange={(checked) => onChange(checked)} />;

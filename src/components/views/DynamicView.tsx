@@ -177,7 +177,7 @@ function ViewValue({ type, value, schema }: { type: FieldType; value: unknown; s
       return <DateTimeValue value={value} />;
 
     case 'boolean':
-      return value === true ? <Check className="h-4 w-4 text-green-600" /> : <X className="h-4 w-4 text-red-500" />;
+      return value === true ? <Check className="h-4 w-4 text-success" /> : <X className="h-4 w-4 text-destructive" />;
 
     case 'enum':
       return <EnumValue value={value} enumName={type.enumName} schema={schema} />;

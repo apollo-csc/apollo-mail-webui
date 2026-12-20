@@ -30,10 +30,10 @@ const toastVariants = cva(
     variants: {
       variant: {
         default: 'border bg-background text-foreground',
-        destructive: 'destructive group border-destructive bg-destructive text-destructive-foreground',
-        success: 'border-green-500 bg-background text-foreground',
-        warning: 'border-yellow-500 bg-background text-foreground',
-        info: 'border-blue-500 bg-background text-foreground',
+        destructive: 'destructive group border-destructive bg-background text-destructive',
+        success: 'border-success bg-background text-foreground',
+        warning: 'border-warning bg-background text-foreground',
+        info: 'border-royal-ink bg-background text-foreground',
       },
     },
     defaultVariants: {
@@ -66,7 +66,7 @@ const ToastClose = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttribute
       ref={ref}
       aria-label="Close"
       className={cn(
-        'absolute right-1 top-1 rounded-md p-1 text-foreground/60 transition-colors hover:text-foreground focus:outline-none focus:ring-1 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600',
+        'absolute right-1 top-1 rounded-md p-1 text-foreground/60 transition-colors hover:text-foreground focus:outline-none focus:ring-1',
         className,
       )}
       type="button"

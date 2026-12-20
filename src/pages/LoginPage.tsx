@@ -88,7 +88,13 @@ export default function LoginPage() {
       const { tokens, tokenEndpoint, endSessionEndpoint } = await authenticateWithPassword(user, password);
       useAuthStore
         .getState()
-        .setTokens(tokens.access_token, tokens.refresh_token ?? null, tokens.expires_in, tokenEndpoint, endSessionEndpoint);
+        .setTokens(
+          tokens.access_token,
+          tokens.refresh_token ?? null,
+          tokens.expires_in,
+          tokenEndpoint,
+          endSessionEndpoint,
+        );
       navigate(safeDestination(), { replace: true });
     } catch (err) {
       if (err instanceof MfaRequiredError) {
@@ -109,13 +115,12 @@ export default function LoginPage() {
 
   return (
     <div className="alogin">
-      <aside className="alogin-painel" aria-hidden="true">
-        <span className="alogin-frase">ApolloMail — seu e-mail profissional, num só lugar.</span>
+      <aside className="alogin-painel">
+        {/* nome e frase já estão desenhados na capa: aqui, só para leitor de tela */}
+        <p className="sr-only">ApolloMail. O e-mail da sua empresa.</p>
       </aside>
 
       <main className="alogin-col">
-        <img className="alogin-lockup-mobile" src="/branding/am-lockup-verde.png" alt="ApolloMail" />
-
         <form className="alogin-form" onSubmit={handleSubmit} noValidate>
           <h1 className="alogin-titulo">Bem-vindo à Apollo.</h1>
 
@@ -165,19 +170,12 @@ export default function LoginPage() {
           {/* SSO via ApolloAuth (Authentik/OIDC): authorization code + PKCE contra o IdP.
               O token que volta é validado pelo próprio Stalwart (Directory tipo OIDC). */}
           <button
-            className="alogin-btn-sso"
+            className="botao-apolloauth"
             type="button"
             onClick={handleApolloAuth}
             disabled={loading || ssoLoading || contaLoading}
           >
-            {ssoLoading ? (
-              <Loader2 className="alogin-spin" aria-label="Redirecionando" />
-            ) : (
-              <>
-                <img src="/branding/aa-icone.png" alt="" aria-hidden="true" />
-                Continuar com ApolloAuth
-              </>
-            )}
+            {ssoLoading ? <Loader2 className="alogin-spin" aria-label="Redirecionando" /> : 'Continuar com ApolloAuth'}
           </button>
 
           {/* Autoatendimento da conta comum (senha de app): client apollo-mail-conta,
@@ -191,9 +189,7 @@ export default function LoginPage() {
             {contaLoading ? <Loader2 className="alogin-spin" aria-label="Redirecionando" /> : 'Minha conta'}
           </button>
 
-          <p className="alogin-legal">
-            Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.
-          </p>
+          <p className="alogin-legal">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</p>
 
           <p className="alogin-rodape">ApolloMail · Console</p>
         </form>
