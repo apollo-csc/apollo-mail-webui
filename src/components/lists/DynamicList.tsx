@@ -25,6 +25,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@/components/ui/select';
+import { EnumBadge } from '@/components/common/EnumBadge';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { formatSize as fmtSize, formatDuration as fmtDuration } from '@/lib/durationFormat';
@@ -244,15 +245,7 @@ function renderCellValue(
       const variants = schema.enums[ft.enumName];
       const variant = variants?.find((v) => v.name === value);
       if (variant) {
-        return (
-          <Badge
-            variant="secondary"
-            className={variant.color ? undefined : undefined}
-            style={variant.color ? { backgroundColor: variant.color, color: '#fff' } : undefined}
-          >
-            {variant.label}
-          </Badge>
-        );
+        return <EnumBadge variant={variant} />;
       }
       return String(value);
     }

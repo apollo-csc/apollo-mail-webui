@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
+import { EnumBadge } from '@/components/common/EnumBadge';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -959,11 +960,7 @@ function EnumField({ enumName, value, onChange, readOnly, schema, nullable }: En
     if (!strValue) return <span className="text-sm text-muted-foreground italic">{t('field.notSet', 'Not set')}</span>;
     const variant = filteredVariants.find((v) => v.name === strValue);
     if (!variant) return <span className="text-sm">{strValue}</span>;
-    return (
-      <Badge variant="secondary" style={variant.color ? { backgroundColor: variant.color, color: '#fff' } : undefined}>
-        {variant.label}
-      </Badge>
-    );
+    return <EnumBadge variant={variant} />;
   }
 
   const options: ComboboxOption[] = filteredVariants.map((v) => ({

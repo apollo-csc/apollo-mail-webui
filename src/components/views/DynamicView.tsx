@@ -9,6 +9,7 @@ import ReactMarkdown from 'react-markdown';
 import { Check, X, HelpCircle, ChevronRight, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { jmapMapToArray, SECRET_MASK } from '@/lib/jmapUtils';
+import { EnumBadge } from '@/components/common/EnumBadge';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -247,11 +248,7 @@ function EnumValue({ value, enumName, schema }: { value: unknown; enumName: stri
   const variants = schema.enums[enumName] ?? [];
   const variant = variants.find((v: EnumVariant) => v.name === str);
   if (variant) {
-    return (
-      <Badge variant="secondary" style={variant.color ? { backgroundColor: variant.color, color: '#fff' } : undefined}>
-        {variant.label}
-      </Badge>
-    );
+    return <EnumBadge variant={variant} />;
   }
   return <span>{str}</span>;
 }
