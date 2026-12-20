@@ -425,7 +425,7 @@ function ProgressIndicator({ total, current }: { total: number; current: number 
         <div
           key={i}
           className={`h-2 w-2 rounded-full transition-colors ${
-            i < current ? 'bg-primary' : i === current ? 'bg-primary' : 'bg-muted-foreground/20'
+            i < current ? 'bg-royal-ink' : i === current ? 'bg-royal-ink' : 'bg-muted-foreground/20'
           }`}
         />
       ))}
@@ -458,7 +458,7 @@ function SuccessScreen({
     <div className="space-y-6">
       <div className="flex flex-col items-start gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-          <Check className="h-5 w-5 text-primary" />
+          <Check className="h-5 w-5 text-royal-ink" />
         </div>
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">{t('bootstrap.complete', 'Setup complete')}</h2>

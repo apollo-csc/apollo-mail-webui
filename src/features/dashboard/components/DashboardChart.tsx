@@ -173,14 +173,14 @@ export function DashboardChart({ chart, historySamples, historyWindow, period }:
         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
         <XAxis
           dataKey="timeLabel"
-          tick={{ fontSize: 11 }}
+          tick={{ fontSize: 14 }}
           className="text-muted-foreground"
           tickLine={false}
           axisLine={false}
         />
         <YAxis
           tickFormatter={tickFormatter}
-          tick={{ fontSize: 11 }}
+          tick={{ fontSize: 14 }}
           className="text-muted-foreground"
           tickLine={false}
           axisLine={false}
@@ -196,7 +196,7 @@ export function DashboardChart({ chart, historySamples, historyWindow, period }:
             />
           )}
         />
-        <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: '12px' }} />
+        <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: '14px' }} />
       </>
     );
 

@@ -1,0 +1,24 @@
+/* Gerado por scripts/gerar.mjs a partir de tokens/sistemas.json. Não edite à mão. */
+/* ApolloMail: Âmbar. Regra de 19/12/2026: cor própria do sistema em botão principal, link, foco e destaques. */
+:root {
+  --destaque: #ffad1f;
+  --destaque-texto: #0a0a0a;
+  --destaque-hover: #eda11d;
+  --destaque-ativo: #e0981b;
+  --destaque-link: #8a5300;
+  --destaque-foco: #8a5300;
+  --destaque-suave: #fff1d6;
+
+  /* Só o fundo da capa do login, igual no claro e no escuro. Nunca em botão, link ou foco. */
+  --capa-fundo: #875802;
+}
+
+.dark {
+  --destaque: #ffad1f;
+  --destaque-texto: #0a0a0a;
+  --destaque-hover: #ffb73a;
+  --destaque-ativo: #ffbf50;
+  --destaque-link: #ffc966;
+  --destaque-foco: #ffc966;
+  --destaque-suave: #2e2210;
+}

@@ -1,0 +1,86 @@
+/* Gerado por scripts/gerar.mjs a partir de tokens/tema.json. Não edite à mão. */
+/* Botão "Continuar com ApolloAuth": grafite, mais claro no tema escuro.
+   Carregue depois do tema: o contorno de foco usa --ring.
+   Use só sobre --background ou --card, nunca sobre --muted. */
+:root {
+  --botao-apolloauth-fundo: #4a4a48;
+  --botao-apolloauth-fundo-hover: #5c5c5a;
+  --botao-apolloauth-fundo-foco: #5c5c5a;
+  --botao-apolloauth-fundo-active: #353534;
+  --botao-apolloauth-texto: #ffffff;
+  --apolloauth-logo: url("/marca/apolloauth-icone-branco.svg");
+}
+
+.dark {
+  --botao-apolloauth-fundo: #6e6e6c;
+  --botao-apolloauth-fundo-hover: #767674;
+  --botao-apolloauth-fundo-foco: #767674;
+  --botao-apolloauth-fundo-active: #666664;
+  --botao-apolloauth-texto: #ffffff;
+}
+
+/* Em <button>, o navegador troca a letra. Em camada, qualquer regra do sistema vence. */
+@layer base {
+  .botao-apolloauth {
+    font-family: inherit;
+    font-size: inherit;
+  }
+}
+
+.botao-apolloauth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius, 10px);
+  background: var(--botao-apolloauth-fundo);
+  box-shadow: none;
+  color: var(--botao-apolloauth-texto);
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 1;
+  cursor: pointer;
+}
+
+.botao-apolloauth::before {
+  content: "";
+  display: block;
+  position: static;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: var(--apolloauth-logo) center / contain no-repeat;
+}
+
+.botao-apolloauth:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  background: var(--botao-apolloauth-fundo-foco);
+  color: var(--botao-apolloauth-texto);
+}
+
+.botao-apolloauth:hover {
+  background: var(--botao-apolloauth-fundo-hover);
+  color: var(--botao-apolloauth-texto);
+}
+
+.botao-apolloauth:active {
+  background: var(--botao-apolloauth-fundo-active);
+  color: var(--botao-apolloauth-texto);
+}
+
+.botao-apolloauth:disabled, .botao-apolloauth[aria-disabled="true"] {
+  background: var(--botao-apolloauth-fundo);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.botao-apolloauth[hidden] {
+  display: none;
+}

@@ -244,7 +244,7 @@ export function OtpAuthField({ value, onChange, readOnly }: OtpAuthFieldProps) {
   return (
     <div className="rounded-md border bg-muted/30 p-4 space-y-3">
       <div className="flex items-center gap-2">
-        <ShieldCheck className="h-4 w-4 text-green-600" />
+        <ShieldCheck className="h-4 w-4 text-success" />
         <span className="text-sm font-medium">{t('otp.statusEnabled', 'Two-factor authentication is enabled.')}</span>
       </div>
       <p className="text-xs text-muted-foreground">

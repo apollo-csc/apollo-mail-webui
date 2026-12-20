@@ -1,0 +1,183 @@
+/* Gerado por scripts/gerar.mjs a partir de tokens/tema.json. Não edite à mão. */
+/* Importe depois de: @import "tailwindcss"; */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --destaque: #1638d6;
+  --destaque-texto: #ffffff;
+  --destaque-link: #1638d6;
+  --destaque-foco: #1638d6;
+  --destaque-suave: #dfe5ff;
+  --primary: var(--destaque);
+  --primary-foreground: var(--destaque-texto);
+  --primary-hover: var(--destaque-hover);
+  --primary-active: var(--destaque-ativo);
+  --accent: var(--destaque-suave);
+  --ring: var(--destaque-foco);
+  --royal-ink: var(--destaque-link);
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --secondary: #0a0a0a;
+  --secondary-foreground: #ffffff;
+  --muted: #f4f4f2;
+  --muted-foreground: #5c5c5a;
+  --accent-foreground: #0a0a0a;
+  --destructive: #b42318;
+  --border: #d4d4d1;
+  --input: #838380;
+  --chart-1: #1638d6;
+  --chart-2: #17b5b5;
+  --chart-3: #ffad1f;
+  --chart-4: #ff7a59;
+  --chart-5: #c38cf5;
+  --success: #116a31;
+  --warning: #9a5100;
+  --ambar-tint: #fff1d6;
+  --ambar-deep: #8a5300;
+  --lilas-tint: #efe4fd;
+  --lilas-deep: #6b2fb0;
+  --menta-tint: #ddf5e8;
+  --menta-deep: #16714a;
+  --coral-tint: #ffe5dd;
+  --coral-deep: #a8381b;
+  --ceu-tint: #def0ff;
+  --ceu-deep: #0b5c99;
+  --grafite-tint: #e6e6e3;
+  --grafite-deep: #4a4a48;
+  --shadow-soft: 0 8px 24px rgba(10,10,10,0.12);
+
+  /* PROPOSTA do Designer Gráfico, sem OK no design system: botão royal com mouse em cima e pressionado. No escuro falta valor; até lá, repete a cor do botão. */
+  --destaque-hover: #122fb4;
+  --destaque-ativo: #0f2691;
+}
+
+.dark {
+  color-scheme: dark;
+  --destaque: #3355f0;
+  --destaque-texto: #ffffff;
+  --destaque-link: #8ea4ff;
+  --destaque-foco: #8ea4ff;
+  --destaque-suave: #18204a;
+  --primary: var(--destaque);
+  --primary-foreground: var(--destaque-texto);
+  --primary-hover: var(--destaque-hover);
+  --primary-active: var(--destaque-ativo);
+  --accent: var(--destaque-suave);
+  --ring: var(--destaque-foco);
+  --royal-ink: var(--destaque-link);
+  --background: #0e0e0e;
+  --foreground: #f2f2f0;
+  --card: #1a1a1a;
+  --card-foreground: #f2f2f0;
+  --popover: #1a1a1a;
+  --popover-foreground: #f2f2f0;
+  --secondary: #f2f2f0;
+  --secondary-foreground: #0a0a0a;
+  --muted: #222222;
+  --muted-foreground: #a3a3a0;
+  --accent-foreground: #f2f2f0;
+  --destructive: #ff8a7a;
+  --border: #2a2a2a;
+  --input: #6d6d6a;
+  --chart-1: #5a76ff;
+  --chart-2: #5fd6d6;
+  --chart-3: #ffc966;
+  --chart-4: #ff9f86;
+  --chart-5: #d4adff;
+  --success: #5fd38a;
+  --warning: #f5b546;
+  --ambar-tint: #2e2210;
+  --ambar-deep: #ffc966;
+  --lilas-tint: #251a33;
+  --lilas-deep: #d4adff;
+  --menta-tint: #11291d;
+  --menta-deep: #7fe0b0;
+  --coral-tint: #2e1712;
+  --coral-deep: #ff9f86;
+  --ceu-tint: #0f2233;
+  --ceu-deep: #8fd0ff;
+  --grafite-tint: #1f1f1f;
+  --grafite-deep: #b5b5b2;
+  --shadow-soft: 0 8px 24px rgba(0,0,0,0.5);
+
+  /* PROPOSTA do Designer Gráfico, sem OK no design system: botão royal com mouse em cima e pressionado. No escuro falta valor; até lá, repete a cor do botão. */
+  --destaque-hover: var(--destaque);
+  --destaque-ativo: var(--destaque);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+  --color-royal-ink: var(--royal-ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-ambar-tint: var(--ambar-tint);
+  --color-ambar-deep: var(--ambar-deep);
+  --color-lilas-tint: var(--lilas-tint);
+  --color-lilas-deep: var(--lilas-deep);
+  --color-menta-tint: var(--menta-tint);
+  --color-menta-deep: var(--menta-deep);
+  --color-coral-tint: var(--coral-tint);
+  --color-coral-deep: var(--coral-deep);
+  --color-ceu-tint: var(--ceu-tint);
+  --color-ceu-deep: var(--ceu-deep);
+  --color-grafite-tint: var(--grafite-tint);
+  --color-grafite-deep: var(--grafite-deep);
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --shadow-menu: var(--shadow-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 6px);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+}
+
+/* Fora de @layer para valer sobre o outline-none dos componentes shadcn. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

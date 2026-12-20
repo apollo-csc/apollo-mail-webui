@@ -94,7 +94,7 @@ export default function OAuthCallback() {
           <p className="text-sm text-destructive" role="alert">
             {error}
           </p>
-          <a href={`${getBasePath()}/login`} className="text-sm text-primary underline-offset-4 hover:underline">
+          <a href={`${getBasePath()}/login`} className="text-sm text-royal-ink underline-offset-4 hover:underline">
             {t('oauth.backToLogin', 'Back to login')}
           </a>
         </div>

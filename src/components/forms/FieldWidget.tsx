@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
+import { EnumBadge } from '@/components/common/EnumBadge';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -928,9 +929,9 @@ function BooleanField({ value, onChange, readOnly }: BooleanFieldProps) {
   const { t } = useTranslation();
   if (readOnly) {
     return value === true ? (
-      <Check className="h-4 w-4 text-green-600" aria-label={t('common.yes', 'Yes')} />
+      <Check className="h-4 w-4 text-success" aria-label={t('common.yes', 'Yes')} />
     ) : (
-      <X className="h-4 w-4 text-red-500" aria-label={t('common.no', 'No')} />
+      <X className="h-4 w-4 text-destructive" aria-label={t('common.no', 'No')} />
     );
   }
   return <Switch checked={value === true} onCheckedChange={(checked) => onChange(checked)} />;
@@ -959,11 +960,7 @@ function EnumField({ enumName, value, onChange, readOnly, schema, nullable }: En
     if (!strValue) return <span className="text-sm text-muted-foreground italic">{t('field.notSet', 'Not set')}</span>;
     const variant = filteredVariants.find((v) => v.name === strValue);
     if (!variant) return <span className="text-sm">{strValue}</span>;
-    return (
-      <Badge variant="secondary" style={variant.color ? { backgroundColor: variant.color, color: '#fff' } : undefined}>
-        {variant.label}
-      </Badge>
-    );
+    return <EnumBadge variant={variant} />;
   }
 
   const options: ComboboxOption[] = filteredVariants.map((v) => ({

@@ -208,7 +208,7 @@ export default function AdminPanel() {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <Loader2 className="h-8 w-8 animate-spin text-royal-ink" />
           <p className="text-muted-foreground">{t('common.loading')}</p>
         </div>
       </div>
