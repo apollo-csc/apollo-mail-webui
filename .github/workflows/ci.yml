@@ -1,0 +1,32 @@
+# CI de pull request (APOLLO-736). Os mesmos passos de verificação do
+# build.yml (typecheck, eslint, vitest e build), que hoje só rodam no push de
+# tag. Sem release, sem segredos e sem tocar servidor ou produção.
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx eslint src/
+      - run: npx vitest run
+      - run: npm run build
