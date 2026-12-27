@@ -111,15 +111,20 @@
 }
 .alogin-btn {
   margin-top: 8px;
-  background: var(--primary);
-  color: var(--primary-foreground);
-  border-color: var(--primary);
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
 }
 .alogin-btn:hover:not(:disabled) {
-  background: var(--primary-hover);
+  background: #262626;
 }
 .alogin-btn:active:not(:disabled) {
-  background: var(--primary-active);
+  background: #3a3a3a;
+}
+/* APOLLO-712 (Leonardo, 27/12/2026): "Entrar" local sempre preto com texto branco, nos dois temas.
+   No escuro, contorno cinza para o preto não sumir no fundo. */
+.dark .alogin-btn {
+  border-color: #6d6d6a;
 }
 .alogin-btn-sso {
   background: var(--background);
