@@ -130,10 +130,10 @@
   border-color: #ffffff;
 }
 .dark .alogin-btn:hover:not(:disabled) {
-  background: #e5e5e5;
+  background: #e6e6e3;
 }
 .dark .alogin-btn:active:not(:disabled) {
-  background: #d4d4d4;
+  background: #d4d4d1;
 }
 .alogin-btn-sso {
   background: var(--background);
