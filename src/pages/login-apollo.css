@@ -123,8 +123,17 @@
 }
 /* APOLLO-712 (Leonardo, 27/12/2026): "Entrar" local sempre preto com texto branco, nos dois temas.
    No escuro, contorno cinza para o preto não sumir no fundo. */
+/* APOLLO-712 (Leonardo, 27/12/2026, comentário 7752f8c1): no tema escuro o botão é branco com texto preto. */
 .dark .alogin-btn {
-  border-color: #6d6d6a;
+  background: #ffffff;
+  color: #0a0a0a;
+  border-color: #ffffff;
+}
+.dark .alogin-btn:hover:not(:disabled) {
+  background: #e5e5e5;
+}
+.dark .alogin-btn:active:not(:disabled) {
+  background: #d4d4d4;
 }
 .alogin-btn-sso {
   background: var(--background);
