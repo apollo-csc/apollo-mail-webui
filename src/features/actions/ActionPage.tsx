@@ -448,7 +448,7 @@ function ActionResultView({
   return (
     <div className="space-y-6 pt-4">
       <div className="flex items-center gap-3">
-        <CircleCheck className="h-5 w-5 text-emerald-500 shrink-0" />
+        <CircleCheck className="h-5 w-5 text-success shrink-0" />
         <div>
           <p className="font-medium">{variant.label}</p>
           <p className="text-sm text-muted-foreground">

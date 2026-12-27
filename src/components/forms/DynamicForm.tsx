@@ -935,7 +935,7 @@ export function DynamicForm({ viewName, objectId }: DynamicFormProps) {
                 setDeleteConfirmOpen(false);
                 handleDelete();
               }}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="border border-destructive bg-background text-destructive hover:bg-destructive/10"
             >
               {t('common.delete', 'Delete')}
             </AlertDialogAction>

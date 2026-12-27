@@ -15,7 +15,7 @@ export default function NotFound() {
       <div className="text-center">
         <h1 className="text-4xl font-bold">404</h1>
         <p className="mt-2 text-muted-foreground">{t('errors.notFound')}</p>
-        <Link to="/" className="mt-4 inline-block text-primary underline hover:no-underline">
+        <Link to="/" className="mt-4 inline-block text-royal-ink underline hover:no-underline">
           {t('common.back')}
         </Link>
       </div>

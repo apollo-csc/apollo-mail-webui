@@ -25,6 +25,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@/components/ui/select';
+import { EnumBadge } from '@/components/common/EnumBadge';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { formatSize as fmtSize, formatDuration as fmtDuration } from '@/lib/durationFormat';
@@ -238,21 +239,13 @@ function renderCellValue(
     }
 
     case 'boolean':
-      return value ? <Check className="h-4 w-4 text-green-600" /> : <X className="h-4 w-4 text-red-500" />;
+      return value ? <Check className="h-4 w-4 text-success" /> : <X className="h-4 w-4 text-destructive" />;
 
     case 'enum': {
       const variants = schema.enums[ft.enumName];
       const variant = variants?.find((v) => v.name === value);
       if (variant) {
-        return (
-          <Badge
-            variant="secondary"
-            className={variant.color ? undefined : undefined}
-            style={variant.color ? { backgroundColor: variant.color, color: '#fff' } : undefined}
-          >
-            {variant.label}
-          </Badge>
-        );
+        return <EnumBadge variant={variant} />;
       }
       return String(value);
     }
@@ -1195,7 +1188,7 @@ export function DynamicList({ viewName }: DynamicListProps) {
         !selectAllMode && (
           <div className="rounded-md border bg-muted/50 px-4 py-2 text-sm text-center">
             {t('list.allPageSelected', 'All {{count}} items on this page are selected.', { count: items.length })}{' '}
-            <button className="text-primary underline hover:text-primary/80" onClick={() => setSelectAllMode(true)}>
+            <button className="text-royal-ink underline hover:text-royal-ink/80" onClick={() => setSelectAllMode(true)}>
               {t('list.selectAllMatching', 'Select all {{total}} items matching filters', { total })}
             </button>
           </div>
@@ -1204,7 +1197,7 @@ export function DynamicList({ viewName }: DynamicListProps) {
         <div className="rounded-md border border-primary/50 bg-primary/10 px-4 py-2 text-sm text-center">
           {t('list.allItemsSelected', 'All {{total}} items matching filters are selected.', { total: total ?? 0 })}{' '}
           <button
-            className="text-primary underline hover:text-primary/80"
+            className="text-royal-ink underline hover:text-royal-ink/80"
             onClick={() => {
               setSelectAllMode(false);
               setSelectedIds(new Set());
@@ -1215,7 +1208,7 @@ export function DynamicList({ viewName }: DynamicListProps) {
         </div>
       )}
 
-      <div className="rounded-lg border bg-background shadow-sm">
+      <div className="overflow-hidden rounded-lg border bg-background shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

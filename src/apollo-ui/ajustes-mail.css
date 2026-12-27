@@ -1,0 +1,57 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Apollo Solution
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ *
+ * Ajustes do painel do ApolloMail (APOLLO-690). Nenhuma cor nova: só var(--nome) da base.
+ */
+
+/* Os arquivos não ficam no repositório: quem publica põe em /fontes/ (ver README da base apollo-ui). */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fontes/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fontes/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  /* fundo da área de conteúdo, nome próprio do painel */
+  --color-content-background: var(--content-background);
+  --radius-xl: calc(var(--radius) + 6px);
+  /* menor texto do design system: 14px */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+}
+
+:root {
+  --content-background: var(--muted);
+}
+.dark {
+  --content-background: var(--background);
+}
+
+/* no escuro, anel e borda de controle sobre cinza ou seleção ficam abaixo de 3:1 com a base */
+.dark :is(.bg-muted, .bg-accent) {
+  --ring: var(--foreground);
+  --input: var(--muted-foreground);
+}
+
+.dark input[type='number'] {
+  color-scheme: dark;
+}
+
+/* Gráficos: números dos eixos e nomes da legenda com contraste de texto; a cor da série fica só na bolinha. */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--muted-foreground);
+}
+.recharts-legend-item-text {
+  color: var(--foreground) !important;
+}

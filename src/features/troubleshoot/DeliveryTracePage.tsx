@@ -118,11 +118,11 @@ function SeverityIcon({ severity }: { severity: StageSeverity }) {
     case 'pending':
       return <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />;
     case 'ok':
-      return <CircleCheck className="h-4 w-4 text-emerald-500" />;
+      return <CircleCheck className="h-4 w-4 text-success" />;
     case 'warn':
-      return <TriangleAlert className="h-4 w-4 text-amber-500" />;
+      return <TriangleAlert className="h-4 w-4 text-warning" />;
     case 'error':
-      return <CircleX className="h-4 w-4 text-red-500" />;
+      return <CircleX className="h-4 w-4 text-destructive" />;
   }
 }
 
@@ -280,7 +280,9 @@ function EventRow({ stage }: { stage: DeliveryStage }) {
           )}
         </div>
         {body && (
-          <p className={`text-xs mt-0.5 ${severity === 'error' ? 'text-red-500' : 'text-muted-foreground'}`}>{body}</p>
+          <p className={`text-xs mt-0.5 ${severity === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}>
+            {body}
+          </p>
         )}
       </div>
     </div>
@@ -606,9 +608,9 @@ export function DeliveryTracePage() {
         <SimpleAlert variant="default">
           <div className="flex items-center gap-2">
             {hasSuccessfulDelivery ? (
-              <CircleCheck className="h-4 w-4 text-emerald-500" />
+              <CircleCheck className="h-4 w-4 text-success" />
             ) : (
-              <CircleX className="h-4 w-4 text-red-500" />
+              <CircleX className="h-4 w-4 text-destructive" />
             )}
             <span className="text-sm font-medium">
               {hasSuccessfulDelivery

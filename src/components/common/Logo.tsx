@@ -9,18 +9,12 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getApiBaseUrl } from '@/services/api';
 
-// Lockup oficial ApolloMail (INTEIRA VERDE, horizontal) — public/branding/am-lockup-verde.png,
-// derivada de apps/mail/logo/ (fonte canônica no Brand Engine; build de 22/jul com o ícone
-// corrigido — proporção útil 6.27, o texto dá o tom). Readaptar, nunca redesenhar.
-// 18px de altura ≈ os 17px da topbar do webmail (a topbar daqui é um tico mais alta).
+// Assinatura provisória do design system (cap. 17): nome em texto, sem desenho, até sair o logo novo.
 export function DefaultLogo() {
-  const { t } = useTranslation();
   return (
-    <img
-      src="/branding/am-lockup-verde.png"
-      alt={t('logo.stalwartAlt', 'ApolloMail')}
-      className="h-[18px] w-auto object-contain"
-    />
+    <span className="whitespace-nowrap leading-none">
+      <span className="font-bold tracking-[-0.04em]">Apollo</span> <span className="font-medium">Mail</span>
+    </span>
   );
 }
 
@@ -72,5 +66,9 @@ export default function Logo() {
     return <img src={logoUrl} alt={t('logo.alt', 'Logo')} className="h-7 w-auto max-w-[220px] object-contain" />;
   }
 
-  return <DefaultLogo />;
+  return (
+    <span className="text-lg">
+      <DefaultLogo />
+    </span>
+  );
 }

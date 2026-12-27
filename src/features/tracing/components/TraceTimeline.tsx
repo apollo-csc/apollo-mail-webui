@@ -89,7 +89,7 @@ export function TraceTimeline({ events, anchorTimestamp }: TraceTimelineProps) {
       eventType.includes('invalid') ||
       eventType.includes('reject')
     ) {
-      return <CircleX className="h-4 w-4 text-red-500" />;
+      return <CircleX className="h-4 w-4 text-destructive" />;
     }
     if (eventType.endsWith('-start') || eventType.endsWith('-end')) {
       return <Clock className="h-4 w-4 text-muted-foreground" />;
@@ -236,7 +236,7 @@ function TraceValueDisplay({
         if (keyName === 'queueId') {
           const section = viewToSection['x:QueuedMessage'] ?? 'Management';
           return (
-            <Link to={`/${section}/x:QueuedMessage/${encoded}`} className="text-primary underline hover:no-underline">
+            <Link to={`/${section}/x:QueuedMessage/${encoded}`} className="text-royal-ink underline hover:no-underline">
               {encoded}
             </Link>
           );
