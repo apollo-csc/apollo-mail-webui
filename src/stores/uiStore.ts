@@ -7,45 +7,59 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-type Theme = 'light' | 'dark';
+import {
+  THEME_STORAGE_KEY,
+  THEME_STORAGE_VERSION,
+  applyThemeClass,
+  isThemePreference,
+  nextThemePreference,
+  resolveTheme,
+  systemPrefersDark,
+  type Theme,
+  type ThemePreference,
+} from '@/lib/theme';
 
 interface UIState {
+  /** Escolha da pessoa: Sistema, Claro ou Escuro. É o que fica gravado. */
+  themePreference: ThemePreference;
+  /** Cor em uso agora (a escolha já resolvida contra o aparelho). Não é gravada. */
   theme: Theme;
   sidebarOpen: boolean;
   activeSection: string;
 
+  /** Passa para a próxima escolha: Sistema, Claro, Escuro, Sistema... */
   toggleTheme: () => void;
-  setTheme: (theme: Theme) => void;
+  setThemePreference: (preference: ThemePreference) => void;
+  /** Chamado quando o aparelho muda de tema: só tem efeito em "Sistema". */
+  syncSystemTheme: () => void;
   toggleSidebar: () => void;
   setSidebarOpen: (open: boolean) => void;
   setActiveSection: (section: string) => void;
 }
 
-function applyThemeClass(theme: Theme) {
-  if (theme === 'dark') {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
-}
-
 export const useUIStore = create<UIState>()(
   persist(
     (set, get) => ({
-      theme:
-        typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+      themePreference: 'system',
+      theme: resolveTheme('system', systemPrefersDark()),
       sidebarOpen: typeof window !== 'undefined' ? (window.matchMedia?.('(min-width: 768px)').matches ?? true) : true,
       activeSection: '',
 
       toggleTheme: () => {
-        const next = get().theme === 'light' ? 'dark' : 'light';
-        applyThemeClass(next);
-        set({ theme: next });
+        get().setThemePreference(nextThemePreference(get().themePreference));
       },
 
-      setTheme: (theme) => {
+      setThemePreference: (themePreference) => {
+        const theme = resolveTheme(themePreference, systemPrefersDark());
         applyThemeClass(theme);
-        set({ theme });
+        set({ themePreference, theme });
+      },
+
+      syncSystemTheme: () => {
+        if (get().themePreference !== 'system') return;
+        const theme = resolveTheme('system', systemPrefersDark());
+        applyThemeClass(theme);
+        if (theme !== get().theme) set({ theme });
       },
 
       toggleSidebar: () => {
@@ -61,10 +75,19 @@ export const useUIStore = create<UIState>()(
       },
     }),
     {
-      name: 'stalwart-ui',
+      name: THEME_STORAGE_KEY,
+      version: THEME_STORAGE_VERSION,
       partialize: (state) => ({
-        theme: state.theme,
+        themePreference: state.themePreference,
       }),
+      // Migração única (APOLLO-788): o formato antigo guardava a cor fixa do primeiro
+      // acesso. Quem chega com ele começa em "Sistema"; daí em diante vale a escolha.
+      migrate: () => ({ themePreference: 'system' as ThemePreference }),
+      merge: (persisted, current) => {
+        const stored = (persisted as Partial<UIState> | undefined)?.themePreference;
+        const themePreference = isThemePreference(stored) ? stored : 'system';
+        return { ...current, themePreference, theme: resolveTheme(themePreference, systemPrefersDark()) };
+      },
       onRehydrateStorage: () => {
         return (state) => {
           if (state) {
@@ -75,3 +98,15 @@ export const useUIStore = create<UIState>()(
     },
   ),
 );
+
+/**
+ * Liga o console ao tema do aparelho: em "Sistema", a tela troca na hora, sem recarregar.
+ * Devolve a função que desliga a escuta.
+ */
+export function watchSystemTheme(): () => void {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  const query = window.matchMedia('(prefers-color-scheme: dark)');
+  const onChange = () => useUIStore.getState().syncSystemTheme();
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}

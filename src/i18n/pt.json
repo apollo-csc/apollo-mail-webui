@@ -1,5 +1,8 @@
 {
   "form": {
     "reservedBotPrefix": "Prefixo 'bot-' reservado às contas de agente."
-  }
+  },
+  "themeDark": "Tema: Escuro. Clique para mudar.",
+  "themeLight": "Tema: Claro. Clique para mudar.",
+  "themeSystem": "Tema: Sistema (acompanha o aparelho). Clique para mudar."
 }

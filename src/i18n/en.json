@@ -330,7 +330,9 @@
     "periodValue": "Period value"
   },
   "sections": "Sections",
-  "toggleTheme": "Toggle theme",
+  "themeDark": "Theme: Dark. Click to change.",
+  "themeLight": "Theme: Light. Click to change.",
+  "themeSystem": "Theme: System (follows your device). Click to change.",
   "tracing": {
     "addFilter": "Add filter",
     "bufferFull": "(buffer full)",
