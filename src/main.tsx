@@ -16,23 +16,17 @@ import AdminPanel from './pages/AdminPanel';
 import NotFound from './pages/NotFound';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { getBasePath } from './lib/basePath';
+import { THEME_STORAGE_KEY, applyThemeClass, readStoredPreference, resolveTheme, systemPrefersDark } from './lib/theme';
+import { watchSystemTheme } from './stores/uiStore';
 
-(() => {
-  try {
-    const persisted = localStorage.getItem('stalwart-ui');
-    if (persisted) {
-      const parsed = JSON.parse(persisted);
-      const theme = parsed?.state?.theme;
-      if (theme === 'dark' || theme === 'light') {
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-        return;
-      }
-    }
-    // eslint-disable-next-line no-empty
-  } catch {}
-  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-  document.documentElement.classList.toggle('dark', !!prefersDark);
-})();
+// Tema antes do primeiro quadro, em toda rota (login incluído): a escolha gravada ou,
+// em "Sistema", o tema do aparelho. Depois, a escuta troca a tela ao vivo.
+try {
+  applyThemeClass(resolveTheme(readStoredPreference(localStorage.getItem(THEME_STORAGE_KEY)), systemPrefersDark()));
+} catch {
+  applyThemeClass(resolveTheme('system', systemPrefersDark()));
+}
+watchSystemTheme();
 
 const basePath = getBasePath();
 

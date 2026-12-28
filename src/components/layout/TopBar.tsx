@@ -7,7 +7,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import * as LucideIcons from 'lucide-react';
-const { Sun, Moon, User, LogOut, Check, Menu, Sparkles, Search } = LucideIcons;
+const { Sun, Moon, Monitor, User, LogOut, Check, Menu, Sparkles, Search } = LucideIcons;
 import { Button } from '@/components/ui/button';
 import { GlobalSearch } from '@/components/common/GlobalSearch';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
@@ -41,7 +41,7 @@ function getIcon(name: string): LucideIcons.LucideIcon {
 export function TopBar() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const theme = useUIStore((s) => s.theme);
+  const themePreference = useUIStore((s) => s.themePreference);
   const toggleTheme = useUIStore((s) => s.toggleTheme);
   const toggleSidebar = useUIStore((s) => s.toggleSidebar);
   const setActiveSection = useUIStore((s) => s.setActiveSection);
@@ -59,6 +59,15 @@ export function TopBar() {
   const navigableLayouts = schema
     ? visibleLayouts(schema, edition, (prefix) => hasObjectPermission(prefix, 'Get'), hasPermission)
     : [];
+
+  // Botão de tema: mostra a escolha atual e passa para a próxima (Sistema, Claro, Escuro).
+  const ThemeIcon = themePreference === 'system' ? Monitor : themePreference === 'light' ? Sun : Moon;
+  const themeLabel =
+    themePreference === 'system'
+      ? t('themeSystem', 'Theme: System (follows your device). Click to change.')
+      : themePreference === 'light'
+        ? t('themeLight', 'Theme: Light. Click to change.')
+        : t('themeDark', 'Theme: Dark. Click to change.');
 
   return (
     <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-background px-4">
@@ -94,8 +103,15 @@ export function TopBar() {
           </DialogContent>
         </Dialog>
 
-        <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t('toggleTheme', 'Toggle theme')}>
-          {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleTheme}
+          aria-label={themeLabel}
+          title={themeLabel}
+          data-theme-preference={themePreference}
+        >
+          <ThemeIcon className="h-4 w-4" />
         </Button>
 
         <DropdownMenu>
